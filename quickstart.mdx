@@ -17,7 +17,7 @@ This guide walks you through the four essential steps to get up and running with
     **Request**
 
     ```bash
-    curl -X POST https://api.cacolombia.co/v1/oauth/discord \
+    curl -X POST {{BASE_API_URL}}/v1/oauth/discord \
       -H "Content-Type: application/json" \
       -d '{"redirectUrl": "https://yourapp.com/auth/callback"}'
     ```
@@ -33,7 +33,6 @@ This guide walks you through the four essential steps to get up and running with
 
     Redirect your user to `targetUrl`. After they authorize, the API will redirect them back to your `redirectUrl` with the `state` parameter appended as a query string. Session cookies (`access_token` and `refresh_token`) are set automatically on the callback — you do not need to handle tokens yourself.
   </Step>
-
   <Step title="Retrieve Your User Profile">
     Once authenticated, retrieve the current user's profile with `GET /v1/users/{userId}`. You must pass the user's own ID — you cannot view another user's profile unless you have elevated permissions.
 
@@ -42,7 +41,7 @@ This guide walks you through the four essential steps to get up and running with
     **Request**
 
     ```bash
-    curl https://api.cacolombia.co/v1/users/01J9XK2M4N7P3Q8R5T6W \
+    curl {{BASE_API_URL}}/v1/users/01J9XK2M4N7P3Q8R5T6W \
       --cookie "access_token=<your_session_cookie>"
     ```
 
@@ -64,7 +63,6 @@ This guide walks you through the four essential steps to get up and running with
       Keep your `userId` handy — you'll need it for all subsequent requests scoped to your account, including character creation.
     </Tip>
   </Step>
-
   <Step title="Create a Character">
     Create your first roleplay character with `POST /v1/users/{userId}/characters`. The character starts in `draft` status and an ID card is generated automatically. You can submit it for staff review once it's ready.
 
@@ -73,7 +71,7 @@ This guide walks you through the four essential steps to get up and running with
     **Request**
 
     ```bash
-    curl -X POST https://api.cacolombia.co/v1/users/01J9XK2M4N7P3Q8R5T6W/characters \
+    curl -X POST {{BASE_API_URL}}/v1/users/01J9XK2M4N7P3Q8R5T6W/characters \
       -H "Content-Type: application/json" \
       --cookie "access_token=<your_session_cookie>" \
       -d '{
@@ -122,28 +120,27 @@ This guide walks you through the four essential steps to get up and running with
     **Body schema reference**
 
     | Field | Type | Constraints |
-    |---|---|---|
+    | --- | --- | --- |
     | `firstNames` | string | Minimum 2 characters |
     | `lastNames` | string | Minimum 2 characters |
     | `age` | number | Integer |
     | `height` | number | In centimetres |
     | `gender` | string | `"Masculino"` or `"Femenino"` |
-    | `bloodType` | string | `O+` `O-` `A+` `A-` `B+` `B-` `AB+` `AB-` |
+    | `bloodType` | string | `O+O-A+A-B+B-AB+AB-` |
     | `nationality` | string | Must be a valid nationality name |
     | `dob` | string | ISO 8601 date — `YYYY-MM-DD` |
   </Step>
-
   <Step title="Connect to WebSocket">
     Connect to the CA Colombia WebSocket server to receive live platform events without polling. After establishing the connection, send a `subscribe` message to start receiving events for the topics you care about.
 
     **Connect**
 
     ```javascript
-    const socket = new WebSocket("wss://api.cacolombia.co/v1/ws");
-
+    const socket = new WebSocket("wss://socket.cacolombia.com/");
+    
     socket.addEventListener("open", () => {
       console.log("Connected to CA Colombia WebSocket");
-
+    
       // Subscribe to character and economy events
       socket.send(JSON.stringify({
         type: "subscribe",
@@ -170,7 +167,7 @@ This guide walks you through the four essential steps to get up and running with
     ```javascript
     socket.addEventListener("message", (event) => {
       const payload = JSON.parse(event.data);
-
+    
       switch (payload.type) {
         case "character.update":
           console.log("Character updated:", payload.characterId);
@@ -182,7 +179,7 @@ This guide walks you through the four essential steps to get up and running with
           console.log("Event received:", payload);
       }
     });
-
+    
     socket.addEventListener("close", (event) => {
       console.log("Connection closed:", event.code, event.reason);
     });
@@ -198,7 +195,7 @@ This guide walks you through the four essential steps to get up and running with
 
 Now that you have a working session and your first character created, explore the full API surface:
 
-- **[Authentication](/authentication)** — Understand cookie sessions, token refresh, and error codes in depth.
+- [**Authentication**](/authentication) — Understand cookie sessions, token refresh, and error codes in depth.
 - **Character Endpoints** — Submit characters for review, update visuals, and manage ID status.
 - **Economy & Banking** — Interact with wallets and bank accounts programmatically.
 - **Staff Endpoints** — Approve or reject pending character submissions (requires elevated permissions).

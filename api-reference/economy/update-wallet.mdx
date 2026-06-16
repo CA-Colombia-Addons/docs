@@ -21,9 +21,9 @@ Both operations require the `ADMINISTRATOR` permission. If the character does no
 
 ## Endpoint
 
-```
-PATCH https://api.cacolombia.co/v1/users/:userId/characters/:characterId/wallet
-PUT   https://api.cacolombia.co/v1/users/:userId/characters/:characterId/wallet
+```text
+PATCH {{BASE_API_URL}}/v1/users/:userId/characters/:characterId/wallet
+PUT   {{BASE_API_URL}}/v1/users/:userId/characters/:characterId/wallet
 ```
 
 ## Path Parameters
@@ -71,14 +71,14 @@ Both methods return `200 OK` with the updated wallet object on success:
 ## Example Requests
 
 ```bash PATCH — Set absolute balance
-curl -X PATCH "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211/wallet" \
+curl -X PATCH "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211/wallet" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{"balance": 20000}'
 ```
 
 ```bash PUT — Apply transaction amount
-curl -X PUT "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211/wallet" \
+curl -X PUT "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211/wallet" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{"amount": 5000}'
@@ -98,7 +98,7 @@ curl -X PUT "https://api.cacolombia.co/v1/users/112233445566778899/characters/99
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `400` | The request body is missing required fields or contains values of the wrong type (e.g., a string instead of a number). |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | Your account does not hold the `ADMINISTRATOR` permission. |

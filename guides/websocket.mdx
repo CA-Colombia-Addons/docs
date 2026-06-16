@@ -10,14 +10,14 @@ CA Colombia exposes a WebSocket server that pushes real-time events to connected
 
 The WebSocket server is available at:
 
-```
+```text
 wss://api.cacolombia.co/ws
 ```
 
 Authentication happens during the WebSocket upgrade handshake. The server reads your session cookie from the request headers and validates it before the connection is established. If the cookie is missing or invalid, the server responds with `HTTP 401 Unauthorized` and closes the socket — no WebSocket connection is opened.
 
 ```javascript
-const ws = new WebSocket('wss://api.cacolombia.co/ws');
+const ws = new WebSocket('wss://socket.cacolombia.com/');
 
 ws.addEventListener('open', () => {
   console.log('Connected to CA Colombia WebSocket');
@@ -51,7 +51,7 @@ ws.send(JSON.stringify({
 ### Available Topics
 
 | Topic | Description |
-|---|---|
+| --- | --- |
 | `users:create` | A new user account was created |
 | `users:update` | A user account was updated |
 | `users:delete` | A user account was removed |
@@ -87,7 +87,7 @@ Every event the server pushes to your client follows this structure:
 ```
 
 | Field | Type | Description |
-|---|---|---|
+| --- | --- | --- |
 | `channel` | string | The topic that triggered this message, e.g. `"characters:update"` |
 | `type` | string | Always `"event"` for topic broadcasts |
 | `data` | object | The payload for the event — its shape depends on the channel |
@@ -140,7 +140,7 @@ If the server does not receive a pong response before the next ping cycle (30 se
 ## Authentication Errors
 
 | Scenario | Behaviour |
-|---|---|
+| --- | --- |
 | No session cookie present | `HTTP 401 Unauthorized` during upgrade — connection is rejected |
 | Session cookie is expired or invalid | `HTTP 401 Unauthorized` during upgrade — connection is rejected |
 | Session expires while connected | Connection is terminated on the next server-side validation cycle |

@@ -30,7 +30,7 @@ A healthy API returns HTTP `200 OK` with no response body.
 <CodeGroup>
 
 ```javascript JavaScript (fetch)
-const res = await fetch('https://api.cacolombia.com/v1/health');
+const res = await fetch('{{BASE_API_URL}}/v1/health');
 
 if (res.ok) {
   console.log('API is healthy.');

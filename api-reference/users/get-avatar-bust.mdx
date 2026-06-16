@@ -18,8 +18,8 @@ By default, the endpoint returns a JSON object with an image URL. Pass `download
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/users/:userId/roblox/avatar-bust
+```text
+GET {{BASE_API_URL}}/v1/users/:userId/roblox/avatar-bust
 ```
 
 ## Path Parameters
@@ -47,7 +47,7 @@ When `download=true`, the response body is raw PNG binary with `Content-Type: im
 ## Example Request (JSON URL)
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/roblox/avatar-bust" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899/roblox/avatar-bust" \
   --cookie "access_token=<your_access_token>"
 ```
 
@@ -62,7 +62,7 @@ curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/roblox/avatar
 ## Example Request (Binary Download)
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/roblox/avatar-bust?download=true" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899/roblox/avatar-bust?download=true" \
   --cookie "access_token=<your_access_token>" \
   --output avatar-bust.png
 ```
@@ -72,7 +72,7 @@ When `download=true`, the response body is the raw PNG file with no JSON envelop
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Unauthorized` | The authenticated user does not match the `userId` in the path. |
 | `403` | `Forbidden` | The user does not have a Roblox account linked to their profile. |

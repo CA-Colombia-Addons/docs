@@ -12,8 +12,8 @@ Use this endpoint to retrieve all in-game characters that belong to a specific C
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/users/:userId/characters
+```text
+GET {{BASE_API_URL}}/v1/users/:userId/characters
 ```
 
 ## Path Parameters
@@ -37,63 +37,83 @@ GET https://api.cacolombia.co/v1/users/:userId/characters
     <ResponseField name="characterId" type="string">
       The character's unique Snowflake ID.
     </ResponseField>
+
     <ResponseField name="userId" type="string">
       The Snowflake ID of the user who owns this character.
     </ResponseField>
+
     <ResponseField name="firstNames" type="string">
       The character's first name(s).
     </ResponseField>
+
     <ResponseField name="lastNames" type="string">
       The character's last name(s).
     </ResponseField>
+
     <ResponseField name="age" type="number">
       The character's age in years.
     </ResponseField>
+
     <ResponseField name="height" type="number">
       The character's height in centimetres.
     </ResponseField>
+
     <ResponseField name="gender" type="string">
       The character's gender. Either `Masculino` or `Femenino`.
     </ResponseField>
+
     <ResponseField name="bloodType" type="string">
       The character's blood type. One of `O+`, `O-`, `A+`, `A-`, `B+`, `B-`, `AB+`, `AB-`.
     </ResponseField>
+
     <ResponseField name="nationality" type="object">
       An object describing the character's nationality with `nombre` (full name), `abrev` (abbreviation), and `lugar` (country/region) fields.
     </ResponseField>
+
     <ResponseField name="dob" type="string">
       The character's date of birth in `DD/MM/YYYY` format.
     </ResponseField>
+
     <ResponseField name="avatarHash" type="string | null">
       Hash identifier for the character's avatar image, or `null` if not yet uploaded.
     </ResponseField>
+
     <ResponseField name="idCardHash" type="string | null">
       Hash identifier for the character's generated ID card image, or `null` if not yet created.
     </ResponseField>
+
     <ResponseField name="fullBodyHash" type="string | null">
       Hash identifier for the character's full-body reference image, or `null` if not yet uploaded.
     </ResponseField>
+
     <ResponseField name="avatar3dHash" type="string | null">
       Hash identifier for the character's 3D GLB avatar model, or `null` if not yet uploaded.
     </ResponseField>
+
     <ResponseField name="avatar3dCamera" type="object | null">
       Camera metadata for the 3D avatar, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="avatar3dAABB" type="object | null">
       Axis-aligned bounding box metadata for the 3D avatar, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="idStatus" type="string">
       The character's ID card approval status. One of `draft`, `pending_approval`, or `approved`.
     </ResponseField>
+
     <ResponseField name="wallet" type="object | null">
       The character's in-game wallet object, or `null` if no wallet exists yet.
     </ResponseField>
+
     <ResponseField name="signatureData" type="string">
       The character's avatar signature data. Only present when `signature=true` is passed.
     </ResponseField>
+
     <ResponseField name="createdAt" type="string">
       ISO 8601 timestamp of when the character was created.
     </ResponseField>
+
     <ResponseField name="updatedAt" type="string">
       ISO 8601 timestamp of when the character was last updated.
     </ResponseField>
@@ -103,7 +123,7 @@ GET https://api.cacolombia.co/v1/users/:userId/characters
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/characters" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899/characters" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -171,7 +191,7 @@ curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/characters" \
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Unauthorized` | The authenticated user does not match the `userId` in the path. |
 | `404` | `Unknown User` | No user was found with the given `userId`. |

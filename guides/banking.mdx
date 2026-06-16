@@ -12,6 +12,7 @@ The CA Colombia banking system lets you model in-game financial institutions, ea
   <Card title="Banks" icon="building-columns">
     A bank is a named institution owned by a specific character. It holds capital and acts as a container for all the accounts opened within it.
   </Card>
+
   <Card title="Bank Accounts" icon="wallet">
     An account belongs to a character and is linked to one bank. Each character can hold at most one account per bank. Accounts track a balance that can be queried at any time.
   </Card>
@@ -26,7 +27,7 @@ Only users with the `SERVICE_ADMINISTRATOR` permission can create banks.
 **Request body**
 
 | Field | Type | Required | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `ownerId` | string | ✓ | The `characterId` of the character who owns the bank |
 | `name` | string | ✓ | The bank's display name |
 | `capital` | number | — | Starting capital for the bank (defaults to `0` if omitted) |
@@ -53,7 +54,7 @@ A successful request returns `201 Created` with the bank object:
 **Error responses**
 
 | Status | Error | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `400` | `Invalid form of body` | Required fields are missing or of the wrong type |
 | `401` | `Unauthorized` | No active session |
 | `403` | `Forbidden` | Authenticated user does not have `SERVICE_ADMINISTRATOR` permission |
@@ -72,11 +73,11 @@ Any authenticated user can open an account for their character at an existing ba
 **Request body**
 
 | Field | Type | Required | Description |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `characterId` | string | ✓ | The `characterId` of the character opening the account |
 
 ```javascript
-const res = await fetch('https://api.cacolombia.co/v1/banks/998877665544332211/accounts', {
+const res = await fetch('{{BASE_API_URL}}/v1/banks/998877665544332211/accounts', {
   method: 'POST',
   credentials: 'include',
   headers: { 'Content-Type': 'application/json' },
@@ -99,7 +100,7 @@ A successful request returns `201 Created` with the new account object:
 **Error responses**
 
 | Status | Error | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `400` | `Invalid form of body` | `characterId` is missing |
 | `404` | `Unknown Bank` | No bank found for the given `bankId` |
 | `404` | `Unknown Character` | No character found for the given `characterId` |
@@ -113,7 +114,7 @@ Retrieve the current balance for a specific account.
 
 ```javascript
 const res = await fetch(
-  'https://api.cacolombia.co/v1/banks/998877665544332211/accounts/556677889900112233/balance',
+  '{{BASE_API_URL}}/v1/banks/998877665544332211/accounts/556677889900112233/balance',
   { credentials: 'include' }
 );
 const { balance } = await res.json();
@@ -124,7 +125,7 @@ const { balance } = await res.json();
 Two update methods are available:
 
 | Method | Endpoint | Behaviour |
-|---|---|---|
+| --- | --- | --- |
 | `PATCH` | `/v1/banks/{bankId}/accounts/{accountId}` | Partial update — include only fields you want to change |
 | `PUT` | `/v1/banks/{bankId}/accounts/{accountId}` | Full replacement — all fields must be provided |
 
@@ -138,7 +139,7 @@ Retrieve all bank accounts linked to a specific character.
 
 ```javascript
 const res = await fetch(
-  'https://api.cacolombia.co/v1/users/USER_ID/characters/CHARACTER_ID/bankAccounts',
+  '{{BASE_API_URL}}/v1/users/USER_ID/characters/CHARACTER_ID/bankAccounts',
   { credentials: 'include' }
 );
 const accounts = await res.json();

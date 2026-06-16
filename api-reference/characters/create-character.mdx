@@ -16,8 +16,8 @@ Use this endpoint to create a new in-game character for a CA Colombia user. You 
 
 ## Endpoint
 
-```
-POST https://api.cacolombia.co/v1/users/:userId/characters
+```text
+POST {{BASE_API_URL}}/v1/users/:userId/characters
 ```
 
 ## Path Parameters
@@ -141,7 +141,7 @@ On success, returns `201 Created` with the newly created character object.
 ## Example Request
 
 ```bash
-curl -X POST "https://api.cacolombia.co/v1/users/112233445566778899/characters" \
+curl -X POST "{{BASE_API_URL}}/v1/users/112233445566778899/characters" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -190,7 +190,7 @@ curl -X POST "https://api.cacolombia.co/v1/users/112233445566778899/characters" 
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Forbidden` | The authenticated user does not match the `userId` in the path. |
 | `404` | `Unknown User` | No user was found with the given `userId`. |

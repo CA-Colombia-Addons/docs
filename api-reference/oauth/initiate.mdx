@@ -8,7 +8,7 @@ Use this endpoint to start an OAuth 2.0 authorization flow with either Discord o
 
 ## Endpoint
 
-```
+```text
 POST /v1/oauth/:provider
 ```
 
@@ -16,6 +16,7 @@ POST /v1/oauth/:provider
 
 <ParamField path="provider" type="string" required>
   The OAuth provider to authenticate with. Must be one of:
+
   - `discord`
   - `roblox`
 </ParamField>
@@ -43,7 +44,7 @@ A successful `200` response returns the following fields:
 <CodeGroup>
 
 ```javascript JavaScript (fetch)
-const res = await fetch('https://api.cacolombia.co/v1/oauth/discord', {
+const res = await fetch('{{BASE_API_URL}}/v1/oauth/discord', {
   method: 'POST',
   credentials: 'include',
   headers: { 'Content-Type': 'application/json' },
@@ -68,7 +69,7 @@ window.location.href = data.targetUrl;
 ## Errors
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `400` | The `:provider` path parameter is not `discord` or `roblox`, or the request body is missing or malformed. |
 | `403` | The `redirectUrl` you provided has not been registered for your application. Contact the CA Colombia team to register your domain. |
 

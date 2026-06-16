@@ -8,8 +8,8 @@ Use this endpoint to look up a specific in-game bank by its ID. The response inc
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/banks/:bankId
+```text
+GET {{BASE_API_URL}}/v1/banks/:bankId
 ```
 
 ## Path Parameters
@@ -53,7 +53,7 @@ A successful `200` response returns the bank object:
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/banks/112233445566778800" \
+curl -X GET "{{BASE_API_URL}}/v1/banks/112233445566778800" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -74,6 +74,6 @@ curl -X GET "https://api.cacolombia.co/v1/banks/112233445566778800" \
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `404` | No bank was found for the given `bankId`. |

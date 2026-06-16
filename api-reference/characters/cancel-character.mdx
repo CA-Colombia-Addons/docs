@@ -16,8 +16,8 @@ Use this endpoint to cancel a pending character submission and return the charac
 
 ## Endpoint
 
-```
-POST https://api.cacolombia.co/v1/users/:userId/characters/:characterId/cancel
+```text
+POST {{BASE_API_URL}}/v1/users/:userId/characters/:characterId/cancel
 ```
 
 ## Path Parameters
@@ -133,7 +133,7 @@ If the character was already in `draft` status, returns `304 Not Modified` with 
 ## Example Request
 
 ```bash
-curl -X POST "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211/cancel" \
+curl -X POST "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211/cancel" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -171,7 +171,7 @@ curl -X POST "https://api.cacolombia.co/v1/users/112233445566778899/characters/9
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Forbidden` | The authenticated user does not match the `userId` in the path. |
 | `403` | `Unauthorized` | The character has already been approved and cannot be cancelled. |

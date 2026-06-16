@@ -12,8 +12,8 @@ Use this endpoint to approve one or more characters that are in the `pending_app
 
 ## Endpoint
 
-```
-POST https://api.cacolombia.co/v1/staff/characters/approve
+```text
+POST {{BASE_API_URL}}/v1/staff/characters/approve
 ```
 
 ## Request Body
@@ -33,7 +33,7 @@ A successful `200` response returns the updated character objects after approval
 ## Example Request
 
 ```bash
-curl -X POST "https://api.cacolombia.co/v1/staff/characters/approve" \
+curl -X POST "{{BASE_API_URL}}/v1/staff/characters/approve" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{"characterIds": ["998877665544332211", "111222333444555666"]}'
@@ -77,7 +77,7 @@ curl -X POST "https://api.cacolombia.co/v1/staff/characters/approve" \
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `400` | The request body is missing `characterIds`, the field is not an array, or the array contains non-string values. |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | Your account does not hold any of the required staff permissions. |

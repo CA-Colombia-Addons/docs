@@ -52,7 +52,7 @@ A successful response streams the binary file directly in the response body.
 const type = 'icons';
 const hash = 'a3f2c1d4e5b6789012345678abcdef01.png';
 
-const imageUrl = `https://api.cacolombia.com/v1/images/${type}/${hash}`;
+const imageUrl = `{{BASE_API_URL}}/v1/images/${type}/${hash}`;
 
 const img = document.createElement('img');
 img.src = imageUrl;

@@ -8,8 +8,8 @@ Use this endpoint to retrieve the details of a specific bank account. You can on
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/banks/:bankId/accounts/:accountId
+```text
+GET {{BASE_API_URL}}/v1/banks/:bankId/accounts/:accountId
 ```
 
 ## Path Parameters
@@ -53,7 +53,7 @@ A successful `200` response returns the account object:
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/banks/112233445566778800/accounts/223344556677889900" \
+curl -X GET "{{BASE_API_URL}}/v1/banks/112233445566778800/accounts/223344556677889900" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -73,7 +73,7 @@ curl -X GET "https://api.cacolombia.co/v1/banks/112233445566778800/accounts/2233
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | None of your characters own this account and you do not hold the `STAFF` permission. |
 | `404` | No bank was found for the given `bankId`. |

@@ -16,8 +16,8 @@ Use this endpoint to retrieve a user's Roblox avatar as a 3D model. The CA Colom
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/users/:userId/roblox/avatar-3d
+```text
+GET {{BASE_API_URL}}/v1/users/:userId/roblox/avatar-3d
 ```
 
 ## Path Parameters
@@ -47,9 +47,11 @@ GET https://api.cacolombia.co/v1/users/:userId/roblox/avatar-3d
     <ResponseField name="position" type="object">
       The suggested camera position in 3D space with `x`, `y`, and `z` number fields.
     </ResponseField>
+
     <ResponseField name="direction" type="object">
       The suggested camera direction vector with `x`, `y`, and `z` number fields.
     </ResponseField>
+
     <ResponseField name="fov" type="number">
       The suggested camera field of view in degrees.
     </ResponseField>
@@ -63,6 +65,7 @@ GET https://api.cacolombia.co/v1/users/:userId/roblox/avatar-3d
     <ResponseField name="min" type="object">
       The minimum corner of the bounding box with `x`, `y`, and `z` number fields.
     </ResponseField>
+
     <ResponseField name="max" type="object">
       The maximum corner of the bounding box with `x`, `y`, and `z` number fields.
     </ResponseField>
@@ -72,7 +75,7 @@ GET https://api.cacolombia.co/v1/users/:userId/roblox/avatar-3d
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/roblox/avatar-3d" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899/roblox/avatar-3d" \
   --cookie "access_token=<your_access_token>"
 ```
 
@@ -101,7 +104,7 @@ curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/roblox/avatar
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Unauthorized` | The authenticated user does not match the `userId` in the path. |
 | `403` | `Forbidden` | The user does not have a Roblox account linked to their profile. |

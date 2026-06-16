@@ -16,8 +16,8 @@ Use this endpoint to update an existing in-game character's biographical data. A
 
 ## Endpoint
 
-```
-PATCH https://api.cacolombia.co/v1/users/:userId/characters/:characterId
+```text
+PATCH {{BASE_API_URL}}/v1/users/:userId/characters/:characterId
 ```
 
 ## Path Parameters
@@ -199,7 +199,7 @@ Returns `200 OK` with the full updated character object.
 ## Example Request (JSON — text fields only)
 
 ```bash
-curl -X PATCH "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211" \
+curl -X PATCH "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{
@@ -211,7 +211,7 @@ curl -X PATCH "https://api.cacolombia.co/v1/users/112233445566778899/characters/
 ## Example Request (multipart — with avatar upload)
 
 ```bash
-curl -X PATCH "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211" \
+curl -X PATCH "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211" \
   -H "Authorization: Bearer <your_token>" \
   -F 'data={"firstNames":"Carlos Andrés","age":29}' \
   -F 'avatar=@/path/to/avatar.png'
@@ -251,7 +251,7 @@ curl -X PATCH "https://api.cacolombia.co/v1/users/112233445566778899/characters/
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Forbidden` | The authenticated user does not match the `userId` in the path. |
 | `403` | `Forbidden` | The character has already been approved and cannot be edited without elevated permissions. |

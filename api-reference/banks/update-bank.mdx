@@ -19,9 +19,9 @@ Two HTTP methods let you modify an existing bank, each suited to a different kin
 
 ## Endpoint
 
-```
-PATCH https://api.cacolombia.co/v1/banks/:bankId
-PUT   https://api.cacolombia.co/v1/banks/:bankId
+```text
+PATCH {{BASE_API_URL}}/v1/banks/:bankId
+PUT   {{BASE_API_URL}}/v1/banks/:bankId
 ```
 
 ## Path Parameters
@@ -89,14 +89,14 @@ Both methods return `200 OK` with the updated bank object on success:
 ## Example Requests
 
 ```bash PATCH — Rename the bank
-curl -X PATCH "https://api.cacolombia.co/v1/banks/112233445566778800" \
+curl -X PATCH "{{BASE_API_URL}}/v1/banks/112233445566778800" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{"name": "Banco Central de Colombia"}'
 ```
 
 ```bash PUT — Apply capital transaction
-curl -X PUT "https://api.cacolombia.co/v1/banks/112233445566778800" \
+curl -X PUT "{{BASE_API_URL}}/v1/banks/112233445566778800" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{"amount": 500000}'
@@ -119,7 +119,7 @@ curl -X PUT "https://api.cacolombia.co/v1/banks/112233445566778800" \
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `400` | The request body is empty, contains no recognized fields, or contains values of the wrong type. |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | You are not the bank owner and do not hold the `ADMINISTRATOR` permission (`PATCH`), or you do not hold the `ADMINISTRATOR` permission (`PUT`). |

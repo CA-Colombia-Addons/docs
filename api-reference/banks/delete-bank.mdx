@@ -12,8 +12,8 @@ Use this endpoint to permanently remove an in-game bank from the platform. This 
 
 ## Endpoint
 
-```
-DELETE https://api.cacolombia.co/v1/banks/:bankId
+```text
+DELETE {{BASE_API_URL}}/v1/banks/:bankId
 ```
 
 ## Path Parameters
@@ -57,7 +57,7 @@ A successful deletion returns HTTP `204 No Content` along with the bank object a
 ## Example Request
 
 ```bash
-curl -X DELETE "https://api.cacolombia.co/v1/banks/112233445566778800" \
+curl -X DELETE "{{BASE_API_URL}}/v1/banks/112233445566778800" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -78,7 +78,7 @@ curl -X DELETE "https://api.cacolombia.co/v1/banks/112233445566778800" \
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | Your account does not hold the `ADMINISTRATOR` permission. |
 | `404` | No bank was found for the given `bankId`. |

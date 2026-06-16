@@ -12,8 +12,8 @@ Use this endpoint to retrieve a single in-game character by its unique ID. The r
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/users/:userId/characters/:characterId
+```text
+GET {{BASE_API_URL}}/v1/users/:userId/characters/:characterId
 ```
 
 ## Path Parameters
@@ -73,9 +73,11 @@ GET https://api.cacolombia.co/v1/users/:userId/characters/:characterId
     <ResponseField name="nombre" type="string">
       The full nationality name (e.g. `Colombiano`).
     </ResponseField>
+
     <ResponseField name="abrev" type="string">
       The abbreviated nationality code (e.g. `COL`).
     </ResponseField>
+
     <ResponseField name="lugar" type="string">
       The country or region associated with the nationality (e.g. `Colombia`).
     </ResponseField>
@@ -133,7 +135,7 @@ GET https://api.cacolombia.co/v1/users/:userId/characters/:characterId
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -171,7 +173,7 @@ curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/characters/99
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Unauthorized` | The authenticated user does not match the `userId` in the path and does not have staff permissions. |
 | `404` | `Unknown User` | No user was found with the given `userId`. |

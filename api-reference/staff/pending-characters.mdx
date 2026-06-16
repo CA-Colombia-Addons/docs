@@ -12,8 +12,8 @@ Use this endpoint to retrieve a paginated list of all characters that have been 
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/staff/characters/pending
+```text
+GET {{BASE_API_URL}}/v1/staff/characters/pending
 ```
 
 ## Query Parameters
@@ -59,7 +59,7 @@ A successful `200` response returns the characters on the requested page along w
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/staff/characters/pending?page=1&limit=20" \
+curl -X GET "{{BASE_API_URL}}/v1/staff/characters/pending?page=1&limit=20" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -107,7 +107,7 @@ curl -X GET "https://api.cacolombia.co/v1/staff/characters/pending?page=1&limit=
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | Your account does not hold any of the required staff permissions. |
 

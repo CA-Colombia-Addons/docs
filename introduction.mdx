@@ -12,18 +12,23 @@ CA Colombia API is the backbone of the CA Colombia Roblox roleplay platform. It 
   <Card title="Authentication & OAuth" icon="key">
     Authenticate players through Discord or Roblox using a cookie-based session system. Sessions are automatically refreshed so players stay logged in without interruption.
   </Card>
+
   <Card title="Character Management" icon="user">
     Create, retrieve, update, and submit roleplay characters. Each character carries identity data, visuals, and an in-game wallet tied directly to the platform.
   </Card>
+
   <Card title="In-Game Economy" icon="coins">
     Read and update character wallets, execute transactions, and track balances across all characters in real time.
   </Card>
+
   <Card title="Banking System" icon="building-columns">
     Access character bank accounts, manage deposits and withdrawals, and query account details across the platform's financial layer.
   </Card>
+
   <Card title="Real-Time WebSocket" icon="bolt">
     Subscribe to live platform events — character updates, economy changes, and moderation actions — without polling the REST API.
   </Card>
+
   <Card title="Staff Moderation" icon="shield">
     Review and action pending character submissions, approve or reject ID requests, and manage platform-wide moderation workflows through dedicated staff endpoints.
   </Card>
@@ -34,7 +39,7 @@ CA Colombia API is the backbone of the CA Colombia Roblox roleplay platform. It 
 All REST API requests go to:
 
 ```text
-https://api.cacolombia.co/v1
+{{BASE_API_URL}}/v1
 ```
 
 Every endpoint in this documentation uses this base URL. You do not need to configure it — simply append the path shown in each endpoint reference.

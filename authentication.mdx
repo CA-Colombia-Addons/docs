@@ -11,7 +11,7 @@ CA Colombia API authenticates requests using cookie-based sessions. After a play
 When a player completes the OAuth flow, the API sets two HTTP cookies on their browser or client:
 
 | Cookie | Lifetime | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | `access_token` | 24 hours | Authenticates each request |
 | `refresh_token` | 8 days | Used to silently renew the access token |
 
@@ -28,7 +28,7 @@ Initiate authentication by calling `POST /v1/oauth/:provider`. This endpoint ret
 **Supported providers**
 
 | Provider | `:provider` value |
-|---|---|
+| --- | --- |
 | Discord | `discord` |
 | Roblox | `roblox` |
 
@@ -66,7 +66,7 @@ Redirect your user to `targetUrl`. Store the `state` value so you can verify it 
 **Example**
 
 ```bash
-curl -X POST https://api.cacolombia.co/v1/oauth/discord \
+curl -X POST {{BASE_API_URL}}/v1/oauth/discord \
   -H "Content-Type: application/json" \
   -d '{"redirectUrl": "https://yourapp.com/auth/callback"}'
 ```
@@ -99,15 +99,16 @@ Use the returned `state` value to match against what you stored in Step 1 to con
 Once cookies are set, all subsequent API requests are authenticated automatically — no `Authorization` header is required. Simply include cookies in your requests.
 
 <CodeGroup>
+
 ```bash cURL
-curl https://api.cacolombia.co/v1/users/01J9XK2M4N7P3Q8R5T6W \
+curl {{BASE_API_URL}}/v1/users/01J9XK2M4N7P3Q8R5T6W \
   --cookie "access_token=<cookie_value>"
 ```
 
 ```javascript JavaScript (browser)
 // Cookies are sent automatically by the browser for same-origin or
 // credentialed cross-origin requests.
-const response = await fetch("https://api.cacolombia.co/v1/users/01J9XK2M4N7P3Q8R5T6W", {
+const response = await fetch("{{BASE_API_URL}}/v1/users/01J9XK2M4N7P3Q8R5T6W", {
   credentials: "include"
 });
 
@@ -118,7 +119,7 @@ const user = await response.json();
 import axios from "axios";
 
 const response = await axios.get(
-  "https://api.cacolombia.co/v1/users/01J9XK2M4N7P3Q8R5T6W",
+  "{{BASE_API_URL}}/v1/users/01J9XK2M4N7P3Q8R5T6W",
   {
     withCredentials: true,
     headers: {
@@ -127,6 +128,7 @@ const response = await axios.get(
   }
 );
 ```
+
 </CodeGroup>
 
 ## Token Refresh
@@ -148,7 +150,7 @@ If the refresh token itself is missing or invalid, the server returns `401 FAILE
 When authentication fails, the API returns a `401` or `403` response with a JSON body containing a `code` field. Use this code to determine what went wrong and how to recover.
 
 | Code | HTTP Status | Description |
-|---|---|---|
+| --- | --- | --- |
 | `UNAUTHENTICATED` | 401 | No session cookie was provided and the endpoint requires authentication. Redirect the user to start the OAuth flow. |
 | `INVALID_TOKEN_STRUCTURE` | 401 | The `access_token` cookie is malformed and cannot be parsed. Clear the cookie and re-authenticate. |
 | `INVALID_TOKEN` | 401 | The token was not found in the database — it has likely expired or been invalidated. The cookies are cleared automatically. Re-authenticate. |

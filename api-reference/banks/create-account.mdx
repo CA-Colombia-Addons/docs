@@ -12,8 +12,8 @@ Use this endpoint to open a new bank account for a character within a specific b
 
 ## Endpoint
 
-```
-POST https://api.cacolombia.co/v1/banks/:bankId/accounts
+```text
+POST {{BASE_API_URL}}/v1/banks/:bankId/accounts
 ```
 
 ## Path Parameters
@@ -59,7 +59,7 @@ A successful `201 Created` response returns the newly created account object:
 ## Example Request
 
 ```bash
-curl -X POST "https://api.cacolombia.co/v1/banks/112233445566778800/accounts" \
+curl -X POST "{{BASE_API_URL}}/v1/banks/112233445566778800/accounts" \
   -H "Authorization: Bearer <your_token>" \
   -H "Content-Type: application/json" \
   -d '{"characterId": "998877665544332211"}'
@@ -81,7 +81,7 @@ curl -X POST "https://api.cacolombia.co/v1/banks/112233445566778800/accounts" \
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `400` | The request body is missing `characterId` or contains a value of the wrong type. |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `404` | No bank was found for the given `bankId`. |

@@ -12,8 +12,8 @@ Use this endpoint to retrieve a CA Colombia user's profile by their unique Snowf
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/users/:userId
+```text
+GET {{BASE_API_URL}}/v1/users/:userId
 ```
 
 ## Path Parameters
@@ -53,63 +53,83 @@ GET https://api.cacolombia.co/v1/users/:userId
     <ResponseField name="characterId" type="string">
       Unique Snowflake ID of the character.
     </ResponseField>
+
     <ResponseField name="userId" type="string">
       The Snowflake ID of the user who owns the character.
     </ResponseField>
+
     <ResponseField name="firstNames" type="string">
       The character's first name(s).
     </ResponseField>
+
     <ResponseField name="lastNames" type="string">
       The character's last name(s).
     </ResponseField>
+
     <ResponseField name="age" type="number">
       The character's age in years.
     </ResponseField>
+
     <ResponseField name="height" type="number">
       The character's height in centimetres.
     </ResponseField>
+
     <ResponseField name="gender" type="string">
       The character's gender. Either `Masculino` or `Femenino`.
     </ResponseField>
+
     <ResponseField name="bloodType" type="string">
       The character's blood type (e.g. `O+`, `A-`, `AB+`).
     </ResponseField>
+
     <ResponseField name="nationality" type="object">
       An object describing the character's nationality with `nombre`, `abrev`, and `lugar` fields.
     </ResponseField>
+
     <ResponseField name="dob" type="string">
       The character's date of birth in `DD/MM/YYYY` format.
     </ResponseField>
+
     <ResponseField name="avatarHash" type="string | null">
       Hash of the character's avatar image, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="idCardHash" type="string | null">
       Hash of the character's ID card image, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="fullBodyHash" type="string | null">
       Hash of the character's full-body image, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="avatar3dHash" type="string | null">
       Hash of the character's 3D avatar, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="avatar3dCamera" type="object | null">
       Saved camera configuration for the 3D avatar, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="avatar3dAABB" type="object | null">
       Saved axis-aligned bounding box for the 3D avatar, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="idStatus" type="string">
       The character's ID card approval status. One of `draft`, `pending_approval`, or `approved`.
     </ResponseField>
+
     <ResponseField name="wallet" type="object | null">
       The character's wallet, or `null` if no wallet exists.
     </ResponseField>
+
     <ResponseField name="signatureData" type="string | null">
       Only present when `signature=true` is passed. The character's signature data string, or `null` if not set.
     </ResponseField>
+
     <ResponseField name="createdAt" type="string">
       ISO 8601 timestamp of when the character was created.
     </ResponseField>
+
     <ResponseField name="updatedAt" type="string">
       ISO 8601 timestamp of when the character was last updated.
     </ResponseField>
@@ -135,18 +155,23 @@ GET https://api.cacolombia.co/v1/users/:userId
     <ResponseField name="[0]" type="string">
       The provider name. Either `"discord"` or `"roblox"`.
     </ResponseField>
+
     <ResponseField name="[1].userId" type="string">
       The CA Colombia Snowflake ID of the user who owns this provider link.
     </ResponseField>
+
     <ResponseField name="[1].providerId" type="string">
       The Snowflake ID of this provider record.
     </ResponseField>
+
     <ResponseField name="[1].providerName" type="string">
       The provider name. Either `"discord"` or `"roblox"`.
     </ResponseField>
+
     <ResponseField name="[1].externalId" type="string">
       The user's ID on the external platform (e.g. Discord user ID or Roblox user ID).
     </ResponseField>
+
     <ResponseField name="[1].externalMetadata" type="object">
       Provider-specific metadata returned by the external platform at the time of linking.
     </ResponseField>
@@ -156,7 +181,7 @@ GET https://api.cacolombia.co/v1/users/:userId
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899?providers=true" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899?providers=true" \
   --cookie "access_token=<your_access_token>"
 ```
 
@@ -233,7 +258,7 @@ curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899?providers=tru
 ## Error Responses
 
 | Status | Error | Description |
-|--------|-------|-------------|
+| --- | --- | --- |
 | `401` | `Unauthorized` | No valid authentication token was provided. |
 | `403` | `Forbidden` | You attempted to fetch another user's profile without sufficient permissions. |
 | `404` | `Unknown User` | No user was found with the given `userId`. |

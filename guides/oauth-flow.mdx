@@ -13,7 +13,7 @@ There are two providers: `discord` and `roblox`. You must complete the Discord O
 Both flows use the same two endpoints:
 
 | Step | Method | Endpoint |
-|---|---|---|
+| --- | --- | --- |
 | Initiate | `POST` | `/v1/oauth/:provider` |
 | Callback | `GET` | `/v1/oauth/:provider` |
 
@@ -24,7 +24,7 @@ Both flows use the same two endpoints:
     Send a `POST` request to `/v1/oauth/:provider` with your `redirectUrl`. The server generates a unique `state` token, caches it, and returns a `targetUrl` — the provider's authorization page — alongside the `state` value.
 
     ```javascript
-    const res = await fetch('https://api.cacolombia.co/v1/oauth/discord', {
+    const res = await fetch('{{BASE_API_URL}}/v1/oauth/discord', {
       method: 'POST',
       credentials: 'include',
       headers: { 'Content-Type': 'application/json' },
@@ -37,13 +37,13 @@ Both flows use the same two endpoints:
     **Request body**
 
     | Field | Type | Required | Description |
-    |---|---|---|---|
+    | --- | --- | --- | --- |
     | `redirectUrl` | string | ✓ | The URL the provider redirects back to after authorization |
 
     **Response body**
 
     | Field | Type | Description |
-    |---|---|---|
+    | --- | --- | --- |
     | `targetUrl` | string | The full authorization URL to send the user to |
     | `state` | string | A unique token that identifies this authorization attempt |
 
@@ -51,15 +51,13 @@ Both flows use the same two endpoints:
       `redirectUrl` must belong to a domain that is registered with CA Colombia. Passing an unregistered domain returns `403 Forbidden` with `"Unwhitelisted redirectUrl"`. Contact the CA Colombia team to register your domain.
     </Note>
   </Step>
-
   <Step title="Redirect the user to the provider">
     Send the user to the `targetUrl` you received in the previous step. This is the Discord (or Roblox) authorization page where the user grants permission. You do not need to do anything else at this point — the provider handles the interaction entirely.
   </Step>
-
   <Step title="Handle the callback">
     After the user authorizes (or denies) access, the provider redirects them back to your `redirectUrl` with two query parameters appended: `state` and `code`. The CA Colombia server then processes these at `GET /v1/oauth/:provider`.
 
-    ```
+    ```text
     GET /v1/oauth/discord?state=<state>&code=<code>
     ```
 
@@ -67,12 +65,11 @@ Both flows use the same two endpoints:
 
     If anything goes wrong (invalid state, expired session, failed token exchange), the server redirects to the CA Colombia root domain rather than returning an error response. Your application should detect an absent or failed `state` parameter on the redirect destination and prompt the user to retry.
   </Step>
-
   <Step title="Session is active">
     On success, the server sets two `HttpOnly` session cookies and redirects the browser to your `redirectUrl`:
 
     | Cookie | Lifetime | Purpose |
-    |---|---|---|
+    | --- | --- | --- |
     | Access token | 24 hours | Authenticates individual API requests |
     | Refresh token | 8 days | Obtains a new access token when the current one expires |
 
@@ -85,7 +82,7 @@ Both flows use the same two endpoints:
 Once your Discord session is established, run the same flow with `provider=roblox`. The server detects your existing session and attaches the Roblox identity to your account rather than creating a new one.
 
 ```javascript
-const res = await fetch('https://api.cacolombia.co/v1/oauth/roblox', {
+const res = await fetch('{{BASE_API_URL}}/v1/oauth/roblox', {
   method: 'POST',
   credentials: 'include',
   headers: { 'Content-Type': 'application/json' },
@@ -102,7 +99,7 @@ window.location.href = targetUrl;
 ## Error Reference
 
 | Status | Error | Cause |
-|---|---|---|
+| --- | --- | --- |
 | `400` | `Invalid request params` | `:provider` is not `discord` or `roblox` |
 | `400` | `Invalid form of body` | Request body is missing or malformed |
 | `403` | `Unwhitelisted redirectUrl` | `redirectUrl` is not a registered domain |

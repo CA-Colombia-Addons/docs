@@ -8,8 +8,8 @@ Use this endpoint to retrieve just the balance of a specific bank account withou
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/banks/:bankId/accounts/:accountId/balance
+```text
+GET {{BASE_API_URL}}/v1/banks/:bankId/accounts/:accountId/balance
 ```
 
 ## Path Parameters
@@ -37,7 +37,7 @@ A successful response returns an object with a single field:
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/banks/112233445566778800/accounts/223344556677889900/balance" \
+curl -X GET "{{BASE_API_URL}}/v1/banks/112233445566778800/accounts/223344556677889900/balance" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -52,7 +52,7 @@ curl -X GET "https://api.cacolombia.co/v1/banks/112233445566778800/accounts/2233
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | None of your characters own this account and you do not hold the `STAFF` permission. |
 | `404` | No bank was found for the given `bankId`. |

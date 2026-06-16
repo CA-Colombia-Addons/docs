@@ -16,8 +16,8 @@ Every approved character in CA Colombia has a wallet that tracks their in-game c
 
 ## Endpoint
 
-```
-GET https://api.cacolombia.co/v1/users/:userId/characters/:characterId/wallet
+```text
+GET {{BASE_API_URL}}/v1/users/:userId/characters/:characterId/wallet
 ```
 
 ## Path Parameters
@@ -53,7 +53,7 @@ A successful `200` response returns a wallet object with the following fields:
 ## Example Request
 
 ```bash
-curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/characters/998877665544332211/wallet" \
+curl -X GET "{{BASE_API_URL}}/v1/users/112233445566778899/characters/998877665544332211/wallet" \
   -H "Authorization: Bearer <your_token>"
 ```
 
@@ -71,7 +71,7 @@ curl -X GET "https://api.cacolombia.co/v1/users/112233445566778899/characters/99
 ## Error Responses
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `401` | You are not authenticated. Provide a valid authorization token with your request. |
 | `403` | You are trying to access a wallet that does not belong to one of your own characters and you do not hold the `STAFF` permission. |
 | `403` | The target character's `idStatus` is not `approved`. Only approved characters have active wallets. |
