@@ -10,15 +10,15 @@ The CA Colombia REST API gives you programmatic access to users, characters, eco
 
 All requests must be sent to:
 
-```
-https://api.cacolombia.co/v1
+```text
+https://api.cacolombia.com/v1
 ```
 
 ## Request Format
 
 Send all request bodies as JSON and include the appropriate content-type header:
 
-```
+```text
 Content-Type: application/json
 ```
 
@@ -40,18 +40,23 @@ All endpoints are served under the `/v1` path prefix. Breaking changes will be i
   <Card title="Users" icon="user" href="/api-reference/users/get-user">
     Look up user profiles and fetch Roblox avatar assets tied to a user account.
   </Card>
+
   <Card title="Characters" icon="person" href="/api-reference/characters/list-characters">
     Create, update, submit, and cancel roleplay characters belonging to a user.
   </Card>
+
   <Card title="Economy" icon="wallet" href="/api-reference/economy/get-wallet">
     Read and modify character wallets that track in-game currency balances.
   </Card>
+
   <Card title="Banking" icon="building-columns" href="/api-reference/banks/create-bank">
     Manage banks, open accounts, track balances, and perform account operations.
   </Card>
+
   <Card title="OAuth" icon="key" href="/api-reference/oauth/initiate">
     Initiate OAuth 2.0 flows with Discord and Roblox to authenticate your users.
   </Card>
+
   <Card title="Staff" icon="shield" href="/api-reference/staff/pending-characters">
     Review, approve, and reject character submissions — restricted to staff roles.
   </Card>
@@ -60,7 +65,7 @@ All endpoints are served under the `/v1` path prefix. Breaking changes will be i
 ## Endpoints Index
 
 | Method | Path | Description |
-|--------|------|-------------|
+| --- | --- | --- |
 | `POST` | `/v1/oauth/:provider` | Initiate OAuth |
 | `GET` | `/v1/oauth/:provider` | OAuth callback |
 | `GET` | `/v1/users/:userId` | Get user |

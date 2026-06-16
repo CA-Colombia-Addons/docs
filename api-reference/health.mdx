@@ -12,7 +12,7 @@ Use this endpoint to verify that the CA Colombia API is online and accepting req
 
 ## Endpoint
 
-```
+```text
 GET /v1/health
 ```
 
@@ -21,7 +21,7 @@ GET /v1/health
 A healthy API returns HTTP `200 OK` with no response body.
 
 | Status | Meaning |
-|--------|---------|
+| --- | --- |
 | `200` | The API is online and accepting requests. |
 | `5xx` | The API is unavailable or experiencing an internal error. |
 
@@ -30,7 +30,7 @@ A healthy API returns HTTP `200 OK` with no response body.
 <CodeGroup>
 
 ```javascript JavaScript (fetch)
-const res = await fetch('https://api.cacolombia.co/v1/health');
+const res = await fetch('https://api.cacolombia.com/v1/health');
 
 if (res.ok) {
   console.log('API is healthy.');
@@ -43,7 +43,7 @@ if (res.ok) {
 
 ## Example Response
 
-```
+```text
 HTTP/1.1 200 OK
 ```
 

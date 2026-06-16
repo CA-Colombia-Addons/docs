@@ -3,9 +3,9 @@
   "name": "CA Colombia API",
   "theme": "luma",
   "colors": {
-    "primary": "#2E6FD9",
+    "primary": "#d9c72e",
     "light": "#EEF4FF",
-    "dark": "#1A3E7A"
+    "dark": "#7a5b1a"
   },
   "navigation": {
     "tabs": [
@@ -128,5 +128,23 @@
       "type": "github",
       "href": "https://github.com/CA-Colombia-Addons/api-server"
     }
+  },
+  "description": "Access the full CA Colombia ER:LC API documentation for services integrations.",
+  "logo": {
+    "light": "/images/CA_LOGO.png",
+    "dark": "/images/CA_LOGO.png",
+    "href": "https://apidocs.cacolombia.com"
+  },
+  "favicon": {
+    "light": "/images/CA_LOGO.ico",
+    "dark": "/images/CA_LOGO.ico"
+  },
+  "footer": {
+    "socials": {
+      "website": "https://cacolombia.com"
+    }
+  },
+  "variables": {
+    "BASE_API_URL": "https://api.cacolombia.com"
   }
 }

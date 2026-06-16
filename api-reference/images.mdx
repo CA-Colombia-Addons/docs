@@ -14,7 +14,7 @@ Responses are aggressively cached — the server sets a one-year `Cache-Control`
 
 ## Endpoint
 
-```
+```text
 GET /v1/images/:type/:hash
 ```
 
@@ -39,7 +39,7 @@ GET /v1/images/:type/:hash
 A successful response streams the binary file directly in the response body.
 
 | Header | Value |
-|--------|-------|
+| --- | --- |
 | `Content-Type` | `image/png` for image files, `model/gltf-binary` for `.glb` 3D models. |
 | `Cache-Control` | `public, max-age=31536000, immutable` |
 | `CDN-Cache-Control` | `max-age=31536000` |
@@ -52,7 +52,7 @@ A successful response streams the binary file directly in the response body.
 const type = 'icons';
 const hash = 'a3f2c1d4e5b6789012345678abcdef01.png';
 
-const imageUrl = `https://api.cacolombia.co/v1/images/${type}/${hash}`;
+const imageUrl = `https://api.cacolombia.com/v1/images/${type}/${hash}`;
 
 const img = document.createElement('img');
 img.src = imageUrl;
@@ -64,7 +64,7 @@ const type = 'ids';
 const hash = 'b9e4f2a1c3d5e67890123456789abcde.png';
 
 const res = await fetch(
-  `https://api.cacolombia.co/v1/images/${type}/${hash}`
+  `{{BASE_API_URL}}/v1/images/${type}/${hash}`
 );
 
 if (res.ok) {
@@ -80,8 +80,8 @@ if (res.ok) {
 
 ## Example Request
 
-```
-GET https://api.cacolombia.co/v1/images/icons/a3f2c1d4e5b6789012345678abcdef01.png
+```text
+GET {{BASE_API_URL}}/v1/images/icons/a3f2c1d4e5b6789012345678abcdef01.png
 ```
 
 The response body is the raw PNG binary data. There is no JSON wrapper.
@@ -89,7 +89,7 @@ The response body is the raw PNG binary data. There is no JSON wrapper.
 ## Errors
 
 | Status | Description |
-|--------|-------------|
+| --- | --- |
 | `400` | The `type` path parameter is not one of the allowed values (`avatar-bust`, `ids`, `avatars3d`, `avatar`, `icons`). |
 | `404` | No file was found for the given `type` and `hash` combination. |
 | `500` | The server encountered an error while retrieving the file from storage. |
