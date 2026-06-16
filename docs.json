@@ -1,0 +1,132 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "CA Colombia API",
+  "theme": "luma",
+  "colors": {
+    "primary": "#2E6FD9",
+    "light": "#EEF4FF",
+    "dark": "#1A3E7A"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/users-and-providers",
+              "concepts/characters",
+              "concepts/economy",
+              "concepts/permissions"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/oauth-flow",
+              "guides/character-lifecycle",
+              "guides/banking",
+              "guides/websocket"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/errors",
+              "reference/rate-limits",
+              "reference/webhooks"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview"
+            ]
+          },
+          {
+            "group": "Auth & OAuth",
+            "pages": [
+              "api-reference/oauth/initiate",
+              "api-reference/oauth/callback"
+            ]
+          },
+          {
+            "group": "Users",
+            "pages": [
+              "api-reference/users/get-user",
+              "api-reference/users/get-avatar",
+              "api-reference/users/get-avatar-bust",
+              "api-reference/users/get-avatar-3d"
+            ]
+          },
+          {
+            "group": "Characters",
+            "pages": [
+              "api-reference/characters/list-characters",
+              "api-reference/characters/create-character",
+              "api-reference/characters/get-character",
+              "api-reference/characters/update-character",
+              "api-reference/characters/submit-character",
+              "api-reference/characters/cancel-character"
+            ]
+          },
+          {
+            "group": "Economy",
+            "pages": [
+              "api-reference/economy/get-wallet",
+              "api-reference/economy/update-wallet"
+            ]
+          },
+          {
+            "group": "Banking",
+            "pages": [
+              "api-reference/banks/create-bank",
+              "api-reference/banks/get-bank",
+              "api-reference/banks/update-bank",
+              "api-reference/banks/delete-bank",
+              "api-reference/banks/list-accounts",
+              "api-reference/banks/get-account",
+              "api-reference/banks/create-account",
+              "api-reference/banks/get-balance"
+            ]
+          },
+          {
+            "group": "Staff",
+            "pages": [
+              "api-reference/staff/pending-characters",
+              "api-reference/staff/approve-character",
+              "api-reference/staff/reject-character"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api-reference/health",
+              "api-reference/images"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "primary": {
+      "type": "github",
+      "href": "https://github.com/CA-Colombia-Addons/api-server"
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "projectType": "api-service",
+  "projectName": "CA Colombia API",
+  "projectDescription": "A REST API and WebSocket server powering CA Colombia's roleplay platform — handling user authentication, character management, an in-game economy, banking, police actions, and real-time event streaming.",
+  "theme": "luma",
+  "primaryColor": "#2E6FD9",
+  "lightColor": "#EEF4FF",
+  "darkColor": "#1A3E7A",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/users-and-providers",
+              "concepts/characters",
+              "concepts/economy",
+              "concepts/permissions"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/oauth-flow",
+              "guides/character-lifecycle",
+              "guides/banking",
+              "guides/websocket"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/errors",
+              "reference/rate-limits",
+              "reference/webhooks"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview"
+            ]
+          },
+          {
+            "group": "Auth & OAuth",
+            "pages": [
+              "api-reference/oauth/initiate",
+              "api-reference/oauth/callback"
+            ]
+          },
+          {
+            "group": "Users",
+            "pages": [
+              "api-reference/users/get-user",
+              "api-reference/users/get-avatar",
+              "api-reference/users/get-avatar-bust",
+              "api-reference/users/get-avatar-3d"
+            ]
+          },
+          {
+            "group": "Characters",
+            "pages": [
+              "api-reference/characters/list-characters",
+              "api-reference/characters/create-character",
+              "api-reference/characters/get-character",
+              "api-reference/characters/update-character",
+              "api-reference/characters/submit-character",
+              "api-reference/characters/cancel-character"
+            ]
+          },
+          {
+            "group": "Economy",
+            "pages": [
+              "api-reference/economy/get-wallet",
+              "api-reference/economy/update-wallet"
+            ]
+          },
+          {
+            "group": "Banking",
+            "pages": [
+              "api-reference/banks/create-bank",
+              "api-reference/banks/get-bank",
+              "api-reference/banks/update-bank",
+              "api-reference/banks/delete-bank",
+              "api-reference/banks/list-accounts",
+              "api-reference/banks/get-account",
+              "api-reference/banks/create-account",
+              "api-reference/banks/get-balance"
+            ]
+          },
+          {
+            "group": "Staff",
+            "pages": [
+              "api-reference/staff/pending-characters",
+              "api-reference/staff/approve-character",
+              "api-reference/staff/reject-character"
+            ]
+          },
+          {
+            "group": "Utilities",
+            "pages": [
+              "api-reference/health",
+              "api-reference/images"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Cookie-based authentication with automatic token refresh and Discord/Roblox OAuth integration",
+    "Character creation and lifecycle management (draft → submitted → approved)",
+    "In-game wallet and multi-account banking system",
+    "Real-time WebSocket server with topic-based subscriptions (users, characters events)",
+    "Staff moderation endpoints for reviewing and approving character submissions",
+    "Permission-based access control with bitfield roles (USER, STAFF, ADMINISTRATOR, DEVELOPER, BOT)",
+    "Roblox avatar proxy endpoints (full, bust, 3D)",
+    "Rate limiting via Arcjet with per-role bypass for trusted callers",
+    "PDF and image generation for in-game ID cards, driving licenses, and vehicle certificates",
+    "S3-backed image storage and retrieval"
+  ],
+  "publicApiSurface": [
+    "GET /v1/health",
+    "POST /v1/oauth/:provider",
+    "GET /v1/oauth/:provider",
+    "GET /v1/users/:userId",
+    "GET /v1/users/:userId/roblox/avatar",
+    "GET /v1/users/:userId/roblox/avatar-bust",
+    "GET /v1/users/:userId/roblox/avatar-3d",
+    "GET /v1/users/:userId/characters",
+    "POST /v1/users/:userId/characters",
+    "GET /v1/users/:userId/characters/:characterId",
+    "PATCH /v1/users/:userId/characters/:characterId",
+    "POST /v1/users/:userId/characters/:characterId/submit",
+    "POST /v1/users/:userId/characters/:characterId/cancel",
+    "GET /v1/users/:userId/characters/:characterId/wallet",
+    "PATCH /v1/users/:userId/characters/:characterId/wallet",
+    "PUT /v1/users/:userId/characters/:characterId/wallet",
+    "GET /v1/users/:userId/characters/:characterId/bankAccounts",
+    "POST /v1/banks",
+    "GET /v1/banks/:bankId",
+    "PATCH /v1/banks/:bankId",
+    "PUT /v1/banks/:bankId",
+    "DELETE /v1/banks/:bankId",
+    "GET /v1/banks/:bankId/accounts",
+    "POST /v1/banks/:bankId/accounts",
+    "GET /v1/banks/:bankId/accounts/:accountId",
+    "PATCH /v1/banks/:bankId/accounts/:accountId",
+    "PUT /v1/banks/:bankId/accounts/:accountId",
+    "DELETE /v1/banks/:bankId/accounts/:accountId",
+    "GET /v1/banks/:bankId/accounts/:accountId/balance",
+    "GET /v1/staff/characters/pending",
+    "POST /v1/staff/characters/approve",
+    "POST /v1/staff/characters/reject",
+    "GET /v1/images/:type/:hash",
+    "WebSocket: subscribe / unsubscribe to topic channels",
+    "WebSocket topics: users:create, users:update, users:delete, characters:create, characters:update, characters:delete"
+  ]
+}
